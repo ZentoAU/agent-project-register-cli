@@ -1,0 +1,22 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "register.schema.json",
+  "title": "Register Contract Metadata",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["repo_role", "schema_version", "state_md_max_lines"],
+  "properties": {
+    "repo_role": {
+      "type": "string",
+      "enum": ["zento", "personal"]
+    },
+    "schema_version": {
+      "const": 2
+    },
+    "state_md_max_lines": {
+      "type": "integer",
+      "minimum": 10,
+      "maximum": 200
+    }
+  }
+}

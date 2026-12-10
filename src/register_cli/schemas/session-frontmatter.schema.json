@@ -1,0 +1,90 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "session-frontmatter.schema.json",
+  "title": "Session Frontmatter (v2)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "id",
+    "subject",
+    "title",
+    "provider",
+    "machine",
+    "source_updated_at",
+    "review_status",
+    "delivery_state",
+    "delivery_note",
+    "limitations"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": 2
+    },
+    "id": {
+      "type": "string",
+      "pattern": "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$"
+    },
+    "subject": {
+      "type": "string",
+      "pattern": "^[a-z0-9-]+$"
+    },
+    "title": {
+      "type": "string",
+      "minLength": 1
+    },
+    "provider": {
+      "type": "string",
+      "enum": ["codex", "claude-code", "antigravity"]
+    },
+    "machine": {
+      "type": "string",
+      "pattern": "^[a-z0-9-]+$"
+    },
+    "source_updated_at": {
+      "type": "string",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(?:\\.\\d+)?(?:Z|[+-]\\d{2}:\\d{2})$"
+    },
+    "review_status": {
+      "type": "string",
+      "enum": ["reviewed", "partial", "metadata_only", "unavailable"]
+    },
+    "delivery_state": {
+      "type": "string",
+      "enum": [
+        "delivered",
+        "partial",
+        "planned",
+        "blocked",
+        "research",
+        "superseded",
+        "abandoned"
+      ]
+    },
+    "delivery_note": {
+      "type": "string"
+    },
+    "limitations": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "review_status": { "const": "partial" }
+        },
+        "required": ["review_status"]
+      },
+      "then": {
+        "properties": {
+          "limitations": { "minItems": 1 }
+        }
+      }
+    }
+  ]
+}
